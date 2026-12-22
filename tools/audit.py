@@ -9,6 +9,8 @@ from playwright.async_api import async_playwright
 d=json.load(open('data.json'))
 H=d['CHU_DE']['h']
 cds=[(r[H.index('tab')],r[H.index('id')]) for r in d['CHU_DE']['r']]
+if 'SOTAY_CHU_DE' in d:
+    cds+=[('LUYEN_NOI','')]+[('LUYEN_NOI','tv'),('LUYEN_NOI','cd')]+[('LUYEN_NOI','c'+r[0]) for r in d['SOTAY_CHU_DE']['r']]
 WIDTHS=[int(x) for x in sys.argv[1].split(',')] if len(sys.argv)>1 else [390,1366,1905,2560]
 JS="""()=>{
 const out=[];

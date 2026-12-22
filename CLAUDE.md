@@ -17,3 +17,8 @@ Trang tĩnh (GitHub Pages): `index.html` + `data.json` (bản dự phòng) + `hi
 - **Tải Sheet**: dùng `gviz ... &headers=1`; trang kiểm tra cấu trúc dữ liệu Sheet (`okRaw`) và tự chuyển sang `data.json` nếu lệch hoặc lỗi lúc hiển thị. Ô Sheet bắt đầu bằng `+`, `-`, `=` bị hiểu là công thức (`#ERROR!`), dùng `•` thay thế.
 - Chữ dài không có khoảng trắng phải cho phép xuống dòng (`overflow-wrap:anywhere` trong `main`); bảng đặt `min-width` cột để không bẻ từng ký tự.
 - Sơ đồ mới: dựng bằng script sinh SVG (ví dụ 12 thì), không vẽ tay từng ô, rồi chạy audit.
+
+## Tab Luyện nói (từ sổ tay, thêm 22/12/2026)
+- Tab `LUYEN_NOI` đọc 4 tab Sheet `SOTAY_CHU_DE`, `SOTAY_CAU`, `SOTAY_TU_VUNG`, `SOTAY_CUM_DONG` (tùy chọn, nằm trong `OPT`); bản dự phòng cùng tên trong `data.json`. Sửa nội dung ở Sheet rồi cập nhật `data.json`.
+- Sổ tay in (HTML/PDF A4) lấy nội dung từ cùng 4 tab này. Không sửa nội dung ở hai nơi.
+- Audit đã quét thêm các trang `#/LUYEN_NOI`, `#/LUYEN_NOI/tv`, `#/LUYEN_NOI/cd`, `#/LUYEN_NOI/c1..c32`.

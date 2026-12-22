@@ -238,6 +238,15 @@ footer.foot p{margin:4px 0}
 }
 @media print{.top,.tabs,.rail,.toc,.bottom,.chips,.subtabs,.tools,.nav2,.spk,.rev{display:none!important}.shell{display:block}body{background:#fff;color:#000;font-size:11pt}details.sec{box-shadow:none;break-inside:avoid}details>*{display:block}.tw,.fig{box-shadow:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+.sx-chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.sx-chips .pill{white-space:normal}
+.sx-h{font-size:1.2rem;margin:26px 0 6px}
+.sx-script{display:grid;grid-template-columns:1fr 1fr;gap:16px;border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:6px 18px 14px;box-shadow:var(--shadow)}
+.sx-script h4{margin:12px 0 4px;color:var(--ink3);font-size:.85rem;text-transform:uppercase;letter-spacing:.04em}.sx-script p{margin:.4em 0}
+.sx-script .br{color:var(--ink3);font-weight:600}
+.sx-f{display:inline-flex;align-items:center;gap:6px;font-size:.88rem;color:var(--ink2);max-width:100%;min-width:0}.sx-f select,.sx-f input[type=search]{border:1px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--surface);color:var(--ink);font:inherit;max-width:100%;min-width:0;flex:1 1 auto}.sx-f select{max-width:60vw;text-overflow:ellipsis}
+.sx-s{color:var(--ink3)}
+@media (max-width:760px){.sx-script{grid-template-columns:1fr}.sx-pairs{min-width:0!important}.sx-pairs tr:first-child{display:none}.sx-pairs tr,.sx-pairs td{display:block}.sx-pairs td{border:0!important;min-width:0!important;padding:6px 14px}.sx-pairs td+td{color:var(--ink2);border-top:1px dashed var(--line)!important;padding-bottom:12px}}
 </style>
 </head>
 <body>
@@ -287,11 +296,11 @@ footer.foot p{margin:4px 0}
 /* ============ CẤU HÌNH ============ */
 var SHEET_ID="1EWqyzAMMVO6JkbQL9YcpSJKX34Uf5AQpUlv2E94jFS8";
 var TABLES=["CHU_DE","KHOI","BANG","VI_DU","CAU_HOI"];
-var OPT=["HINH","CU_TU_VUNG","CU_CAP_TU_NHAM","CU_BAT_QUY_TAC","CU_LOI_VIET"];
+var OPT=["HINH","CU_TU_VUNG","CU_CAP_TU_NHAM","CU_BAT_QUY_TAC","CU_LOI_VIET","SOTAY_CHU_DE","SOTAY_CAU","SOTAY_TU_VUNG","SOTAY_CUM_DONG"];
 var TABS=[
- {k:"LY_THUYET",n:"Lý thuyết",ic:"book"},{k:"NGHE",n:"Nghe",ic:"ear"},{k:"NOI",n:"Nói",ic:"mic"},
+ {k:"LY_THUYET",n:"Lý thuyết",ic:"book"},{k:"NGHE",n:"Nghe",ic:"ear"},{k:"NOI",n:"Nói",ic:"mic"},{k:"LUYEN_NOI",n:"Luyện nói",ic:"mic"},
  {k:"DOC",n:"Đọc",ic:"read"},{k:"VIET",n:"Viết",ic:"pen"},{k:"THUC_HANH",n:"Thực hành",ic:"target"},{k:"NHAT_KY",n:"Nhật ký",ic:"note"}];
-var GROUPS=[{n:"Lý thuyết",ic:"book",t:["LY_THUYET"]},{n:"Nghe nói",ic:"ear",t:["NGHE","NOI"]},{n:"Đọc viết",ic:"read",t:["DOC","VIET"]},{n:"Thực hành",ic:"target",t:["THUC_HANH"]},{n:"Nhật ký",ic:"note",t:["NHAT_KY"]}];
+var GROUPS=[{n:"Lý thuyết",ic:"book",t:["LY_THUYET"]},{n:"Nghe nói",ic:"ear",t:["NGHE","NOI","LUYEN_NOI"]},{n:"Đọc viết",ic:"read",t:["DOC","VIET"]},{n:"Thực hành",ic:"target",t:["THUC_HANH"]},{n:"Nhật ký",ic:"note",t:["NHAT_KY"]}];
 var INTERVALS=[1,3,7,14,30,60];
 var RANK={tom_tat:0,chi_tiet:1,ngoai_le:2};
 var VI=/[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i;
@@ -328,7 +337,7 @@ function loadSheet(){
   return Promise.all(names.map(function(n){return fetchT(base+n,9000).then(function(t){
       if(/^\s*</.test(t))throw new Error("not csv");return parseCSV(t)}).catch(function(e){if(OPT.indexOf(n)>=0)return null;throw e})
   })).then(function(a){var o={};names.forEach(function(n,i){if(a[i])o[n]=a[i]});o._src="sheet";return o})}
-function loadLocal(){return fetchT("data.json?v=20261027c",15000).then(function(t){var o=JSON.parse(t);o._src="local";return o})}
+function loadLocal(){return fetchT("data.json?v=20261222a",15000).then(function(t){var o=JSON.parse(t);o._src="local";return o})}
 
 var D={};
 function objs(T){if(!T)return[];return T.r.map(function(r){var o={};T.h.forEach(function(h,i){o[h]=r[i]==null?"":r[i]});return o})}
@@ -342,7 +351,7 @@ function build(raw){
   D.bang={};objs(raw.BANG).forEach(function(b){(D.bang[b.bang_id]=D.bang[b.bang_id]||[]).push(b)});
   Object.keys(D.bang).forEach(function(c){D.bang[c].sort(function(a,b){return num(a.stt)-num(b.stt)})});
   D.vd=objs(raw.VI_DU);D.ch=objs(raw.CAU_HOI);
-  D.tv=objs(raw.CU_TU_VUNG);D.ct=objs(raw.CU_CAP_TU_NHAM);D.bq=objs(raw.CU_BAT_QUY_TAC);D.lv=objs(raw.CU_LOI_VIET);D.pool=null;
+  D.sc=objs(raw.SOTAY_CHU_DE);D.sca=objs(raw.SOTAY_CAU);D.stv=objs(raw.SOTAY_TU_VUNG);D.scd=objs(raw.SOTAY_CUM_DONG);D.tv=objs(raw.CU_TU_VUNG);D.ct=objs(raw.CU_CAP_TU_NHAM);D.bq=objs(raw.CU_BAT_QUY_TAC);D.lv=objs(raw.CU_LOI_VIET);D.pool=null;
   D.fig={};D.figFile={};objs(raw.HINH).forEach(function(f){if(f.svg)D.fig[f.fig_id]=f.svg;D.figFile[f.fig_id]=f.file||(f.fig_id+".svg")});
   D.sec={};D.cd.forEach(function(c){D.sec[c.id]=sections(c)});
   D.tabOf={};D.cd.forEach(function(c){D.tabOf[c.id]=c.tab});
@@ -458,7 +467,7 @@ function cdOfTab(k){return D.cd.filter(function(c){return c.tab===k})}
 function route(){
   var h=location.hash.replace(/^#\/?/,"").split("/").map(decodeURIComponent),tab=h[0]||"LY_THUYET",cd=h[1]||null,sec=h[2]||null;
   if(!tabInfo(tab)||tabInfo(tab).k!==tab)tab="LY_THUYET";
-  if(cd&&cd!=="_luyen"&&!D.cdBy[cd])cd=null;
+  if(cd&&cd!=="_luyen"&&!D.cdBy[cd]&&!(tab==="LUYEN_NOI"&&sotayOk(cd)))cd=null;
   if(cd==="_luyen"&&tab!=="THUC_HANH")cd=null;
   var changed=(tab!==S.tab)||(cd!==S.cd)||!S.rendered||(cd==="_luyen"&&sec!==S.sec);
   S.tab=tab;S.cd=cd;S.sec=sec;
@@ -474,6 +483,7 @@ function chrome(){
   var parts=cdOfTab(S.tab),h="<h6>"+esc(tabInfo(S.tab).n)+"</h6>";
   if(S.tab==="NHAT_KY")h+='<a href="#/NHAT_KY" class="on"><b>◔</b>Tổng quan ôn tập</a>';
   if(S.tab==="THUC_HANH")h+='<a href="'+PRAC+'" class="'+(S.cd==="_luyen"?"on":"")+'"><b>★</b><span>Luyện tập: thẻ và trắc nghiệm</span></a>';
+  if(S.tab==="LUYEN_NOI")h+=sotayRail();
   parts.forEach(function(c){var p=cdProg(c),done=p.m&&p.n===p.m;h+='<a href="#/'+c.tab+"/"+c.id+'" class="'+(c.id===S.cd?"on":"")+(done?" done":"")+'"><b>'+esc(c.ma)+"</b><span>"+esc(c.ten_vi)+"</span></a>"});
   $rail.innerHTML=h;
   $("#foot").innerHTML="<p>Nguồn nội dung: study-english và giáo trình Hp Group. Dữ liệu đọc từ Google Sheet "+(D.src==="sheet"?"(trực tiếp)":"(bản dự phòng"+(D.meta.ngay?" ngày "+esc(D.meta.ngay.split("-").reverse().join("/")):"")+")")+".</p><p>Tiến độ ôn tập lưu trong trình duyệt này.</p>";
@@ -481,6 +491,7 @@ function chrome(){
 function render(){
   chrome();S.rendered=true;
   if(S.tab==="NHAT_KY")return renderLog();
+  if(S.tab==="LUYEN_NOI")return renderSotay();
   if(!S.cd)return renderLanding();
   if(S.cd==="_luyen")return renderPractice();
   renderCd(D.cdBy[S.cd])}
@@ -527,6 +538,58 @@ function renderCd(cd){
   var ch=document.createElement("div");ch.className="chips";ch.id="chips";if(toc.length<2)ch.style.display="none";ch.innerHTML=toc.map(function(t){return '<a href="#" data-goto="'+t.id+'">'+esc(t.t.length>26?t.t.slice(0,25)+"…":t.t)+"</a>"}).join("");
   $main.parentNode.insertBefore(ch,$main);
   fillFigs();spy(toc)}
+
+/* ============ LUYỆN NÓI (nội dung từ sổ tay: tab SOTAY_* của Google Sheet) ============ */
+function sotayOk(cd){return cd==="tv"||cd==="cd"||(/^c\d+$/.test(cd)&&!!sotayTopic(+cd.slice(1)))}
+function sotayTopic(n){return (D.sc||[]).filter(function(t){return +t.so===n})[0]||null}
+function sotayRail(){var h="";
+  h+='<a href="#/LUYEN_NOI/tv" class="'+(S.cd==="tv"?"on":"")+'"><b>Aa</b><span>Từ vựng theo nhóm</span></a>';
+  h+='<a href="#/LUYEN_NOI/cd" class="'+(S.cd==="cd"?"on":"")+'"><b>◇</b><span>Cụm động, collocation, thành ngữ</span></a>';
+  (D.sc||[]).forEach(function(t){h+='<a href="#/LUYEN_NOI/c'+esc(t.so)+'" class="'+(S.cd==="c"+t.so?"on":"")+'"><b>'+esc(t.so)+"</b><span>"+esc(t.ten)+"</span></a>"});
+  return h}
+function sxScript(t){
+  var paras=String(t||"").split(/\s*\/\/\s*/).filter(Boolean);
+  return paras.map(function(p){return "<p>"+esc(p).replace(/\s\/\s/g,' <span class="br">/</span> ')+"</p>"}).join("")}
+function renderSotay(){
+  var cd=S.cd,h=subtabs()+'<div class="crumb"><a href="#/LUYEN_NOI">Luyện nói</a>',topics=D.sc||[];
+  if(!topics.length){$main.innerHTML=h+'</div><h1>Luyện nói</h1><p class="note">Chưa có dữ liệu. Cần các tab SOTAY_* trong Google Sheet hoặc trong data.json.</p>';$toc.innerHTML="";return}
+  if(!cd){
+    h+='</div><h1>Luyện nói</h1><p class="lede">Hội thoại theo tình huống, từ vựng theo nhóm và cụm cố định. Mỗi chủ đề có câu mẫu Anh–Việt, từ khóa, kịch bản nói 60 giây và prompt luyện với AI. Chuẩn tiếng Anh Mỹ.</p>';
+    h+='<div class="cards"><a class="card" href="#/LUYEN_NOI/tv"><span class="no">Aa</span><h3>Từ vựng theo nhóm</h3><small>'+(D.stv||[]).length+' mục</small><p>Lọc theo nhóm, tìm nhanh, ★ là từ nên nhớ trước.</p></a>'
+      +'<a class="card" href="#/LUYEN_NOI/cd"><span class="no">◇</span><h3>Cụm động, collocation, thành ngữ</h3><small>'+(D.scd||[]).length+' mục</small><p>Có nghĩa và ví dụ tiếng Việt.</p></a>'
+      +topics.map(function(t){return '<a class="card" href="#/LUYEN_NOI/c'+esc(t.so)+'"><span class="no">'+esc(t.so)+"</span><h3>"+esc(t.ten)+"</h3><p>"+esc(String(t.cum_chunk||"").split(" | ").slice(0,4).join(" · "))+"</p></a>"}).join("")+"</div>";
+    $main.innerHTML=h;$toc.innerHTML="";return}
+  if(cd==="tv")return renderSotayVocab(h);
+  if(cd==="cd")return renderSotayCum(h);
+  var n=+cd.slice(1),t=sotayTopic(n),qs=(D.sca||[]).filter(function(x){return +x.so_chu_de===n}).sort(function(a,b){return num(a.stt)-num(b.stt)});
+  h+="<span>›</span><span>Chủ đề "+esc(t.so)+"</span></div><h1>"+esc(t.ten)+"</h1>";
+  h+='<div class="sx-chips">'+String(t.cum_chunk||"").split(" | ").filter(Boolean).map(function(c){return '<span class="pill">'+esc(c)+"</span>"}).join("")+"</div>";
+  h+='<h2 class="sx-h">Câu mẫu</h2><div class="tw"><table class="sx-pairs" style="min-width:520px"><tr><th>English</th><th>Tiếng Việt</th></tr>'+qs.map(function(q){return "<tr><td>"+md(q.en)+"</td><td>"+md(q.vi)+"</td></tr>"}).join("")+"</table></div>";
+  if(t.tu_khoa){var words=String(t.tu_khoa).split(/\s*,\s*/).filter(Boolean),mean={};(D.stv||[]).forEach(function(v){if(!mean[v.tu])mean[v.tu]=v.nghia});
+    h+='<h2 class="sx-h">Từ khóa chủ đề</h2><div class="sx-chips">'+words.map(function(w){return '<span class="pill"><b>'+esc(w)+"</b>"+(mean[w]?" · "+esc(mean[w]):"")+"</span>"}).join("")+"</div>"}
+  h+='<h2 class="sx-h">Kịch bản nói 60 giây</h2><p class="note">Dấu / là chỗ ngắt hơi ngắn, // là chỗ ngắt dài. Đọc to, che cột tiếng Việt.</p><div class="sx-script"><div><h4>English</h4>'+sxScript(t.kich_ban_60s_en)+'</div><div><h4>Tiếng Việt</h4><p>'+esc(t.kich_ban_60s_vi)+"</p></div></div>";
+  if(t.prompt_ai)h+='<h2 class="sx-h">Prompt luyện với AI</h2><p class="note">'+esc(t.prompt_ai)+"</p>";
+  var ix=topics.indexOf(t),pv=topics[ix-1],nx=topics[ix+1];
+  h+='<nav class="nav2" aria-label="Chuyển chủ đề">'+(pv?'<a href="#/LUYEN_NOI/c'+esc(pv.so)+'"><small>← Chủ đề trước</small>'+esc(pv.so+" · "+pv.ten)+"</a>":"<span></span>")+(nx?'<a href="#/LUYEN_NOI/c'+esc(nx.so)+'"><small>Chủ đề sau →</small>'+esc(nx.so+" · "+nx.ten)+"</a>":"")+"</nav>";
+  $main.innerHTML=h;$toc.innerHTML=""}
+function renderSotayVocab(h){
+  var rows=D.stv||[],groups=[],seen={};
+  rows.forEach(function(r){if(!seen[r.nhom_so]){seen[r.nhom_so]=1;groups.push({no:r.nhom_so,ten:r.nhom_ten})}});
+  h+="<span>›</span><span>Từ vựng</span></div><h1>Từ vựng theo nhóm</h1><p class=\"lede\">★ là từ nên nhớ trước, kèm cụm hay đi cùng.</p>";
+  h+='<div class="tools"><label class="sx-f">Nhóm <select id="sxg"><option value="">Tất cả ('+rows.length+')</option>'+groups.map(function(g){return '<option value="'+esc(g.no)+'">'+esc(g.no+". "+g.ten)+"</option>"}).join("")+'</select></label><label class="sx-f">Tìm <input id="sxq" type="search" placeholder="từ hoặc nghĩa" autocomplete="off"></label><label class="sx-f"><input id="sxs" type="checkbox"> Chỉ ★</label><span class="pill" id="sxn"></span></div>';
+  h+='<div class="tw"><table style="min-width:560px"><tr><th>Từ</th><th>Nghĩa</th><th>Đi cùng</th><th>Nhóm</th></tr>'+rows.map(function(r,i){return '<tr data-g="'+esc(r.nhom_so)+'" data-s="'+(r.sao?1:0)+'" data-t="'+esc(norm(r.tu+" "+r.nghia))+'"><td><b>'+(r.sao?"★ ":"")+esc(r.tu)+"</b></td><td>"+esc(r.nghia)+"</td><td>"+esc(r.di_cung)+"</td><td>"+esc(r.nhom_so)+"</td></tr>"}).join("")+"</table></div>";
+  $main.innerHTML=h;$toc.innerHTML="";
+  function apply(){var g=$("#sxg").value,q=norm($("#sxq").value.trim()),s=$("#sxs").checked,n=0;
+    $$("tr[data-g]",$main).forEach(function(tr){var ok=(!g||tr.dataset.g===g)&&(!s||tr.dataset.s==="1")&&(!q||tr.dataset.t.indexOf(q)>=0);tr.style.display=ok?"":"none";if(ok)n++});
+    $("#sxn").textContent=n+" từ"}
+  $("#sxg").addEventListener("change",apply);$("#sxq").addEventListener("input",apply);$("#sxs").addEventListener("change",apply);apply()}
+function renderSotayCum(h){
+  var rows=D.scd||[],names={phrasal:"Cụm động từ (phrasal verbs)",collocation:"Collocation: những từ đi cặp",idiom:"Thành ngữ"};
+  h+="<span>›</span><span>Cụm cố định</span></div><h1>Cụm động, collocation, thành ngữ</h1>";
+  ["phrasal","collocation","idiom"].forEach(function(k){var L=rows.filter(function(r){return r.loai===k});if(!L.length)return;
+    h+='<h2 class="sx-h">'+names[k]+" ("+L.length+')</h2><div class="tw"><table style="min-width:620px"><tr><th>Cụm</th><th>Nghĩa</th><th>Ví dụ</th></tr>'
+      +L.map(function(r){return "<tr><td><b>"+esc(r.muc)+"</b>"+(r.ghi_chu?'<br><small class="sx-s">'+esc(r.ghi_chu)+"</small>":"")+"</td><td>"+esc(r.nghia_vi)+"</td><td>"+md(r.vi_du_en)+'<br><small class="sx-s">'+esc(r.vi_du_vi)+"</small></td></tr>"}).join("")+"</table></div>"});
+  $main.innerHTML=h;$toc.innerHTML=""}
 var io=null;
 function spy(toc){if(io)io.disconnect();if(!("IntersectionObserver" in window))return;
   io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting)$$("[data-goto]").forEach(function(l){l.classList.toggle("on",l.getAttribute("data-goto")===en.target.id)})})},{rootMargin:"-25% 0px -65% 0px"});
